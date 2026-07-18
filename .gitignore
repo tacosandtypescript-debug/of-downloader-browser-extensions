@@ -1,0 +1,9 @@
+artifacts/
+web-ext-artifacts/
+node_modules/
+firefox/artifacts/
+firefox/web-ext-artifacts/
+firefox/node_modules/
+chrome/artifacts/
+chrome/web-ext-artifacts/
+chrome/node_modules/

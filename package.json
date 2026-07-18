@@ -1,0 +1,15 @@
+{
+  "name": "of-downloader-browser-extensions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:firefox && npm run test:chrome",
+    "test:firefox": "node --test firefox/tests/*.mjs",
+    "test:chrome": "node --test chrome/tests/*.mjs",
+    "lint:firefox": "npx --yes web-ext lint --source-dir firefox",
+    "lint:chrome": "npx --yes web-ext lint --source-dir chrome",
+    "build:firefox": "npx --yes web-ext build --source-dir firefox --artifacts-dir artifacts --filename of_downloader_exporter-firefox-1.0.1.zip --overwrite-dest",
+    "build:chrome": "npx --yes web-ext build --source-dir chrome --artifacts-dir artifacts --filename of_downloader_exporter-chrome-1.0.2.zip --overwrite-dest",
+    "build": "npm run build:firefox && npm run build:chrome"
+  }
+}
