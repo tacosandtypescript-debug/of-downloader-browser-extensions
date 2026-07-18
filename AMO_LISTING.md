@@ -2,6 +2,9 @@
 
 Usar estos textos al enviar la extensión como **listed** en Mozilla Add-ons.
 
+Nota técnica: la versión pública usa un `gecko.id` distinto al paquete unlisted
+anterior para evitar el error de identificación duplicada en AMO.
+
 ## Nombre
 
 OF Downloader Exporter

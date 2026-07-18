@@ -14,7 +14,7 @@ of probar
 
 ## Descargas
 
-- Firefox: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/releases/latest/download/of_downloader_exporter-firefox-1.0.3.zip
+- Firefox: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/releases/latest/download/of_downloader_exporter-firefox-1.0.4.zip
 - Chrome: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/releases/latest/download/of_downloader_exporter-chrome-1.0.3.zip
 
 ## Publicación en Firefox Add-ons
