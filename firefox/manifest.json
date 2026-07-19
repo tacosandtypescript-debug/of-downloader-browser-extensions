@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "OF Downloader Exporter",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Exporta localmente los datos necesarios para conectar OF Downloader.",
   "icons": {
     "48": "icons/of-backup.svg",
@@ -13,6 +13,7 @@
     "downloads"
   ],
   "host_permissions": [
+    "http://*/*",
     "https://onlyfans.com/*",
     "https://*.onlyfans.com/*"
   ],

@@ -23,8 +23,21 @@
       </ol>
 
       <button id="export" type="button">Exportar para OF Downloader</button>
+      <section class="local-send" aria-label="Enviar a OF Downloader">
+        <h2>Enviar directo por Wi-Fi</h2>
+        <p>Primero ejecuta <code>of recibir-cookie</code> en Termux, Linux o Windows.</p>
+        <label>
+          URL local
+          <input id="receiver-url" type="url" inputmode="url" placeholder="http://192.168.1.35:8765">
+        </label>
+        <label>
+          Codigo
+          <input id="receiver-code" type="text" inputmode="numeric" maxlength="6" placeholder="123456">
+        </label>
+        <button id="send-local" type="button">Enviar a OF Downloader</button>
+      </section>
       <p id="status" role="status" aria-live="polite"></p>
-      <p class="privacy">El archivo no se envía a Internet ni se copia al portapapeles.</p>
+      <p class="privacy">El archivo solo se guarda localmente o se envia a la URL local que escribas.</p>
     </main>
     <script type="module" src="exporter.js"></script>
   </body>

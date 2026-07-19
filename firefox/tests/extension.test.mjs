@@ -6,7 +6,9 @@ import {
   EXPORT_FILENAME,
   buildExport,
   cookieValue,
-  isOnlyFansUrl
+  isOnlyFansUrl,
+  normalizeReceiverUrl,
+  validateReceiverCode
 } from "../lib/export-data.js";
 
 test("accepts only OnlyFans HTTPS page hosts", () => {
@@ -51,16 +53,24 @@ test("builds the versioned import format without extra fields", () => {
   assert.equal(EXPORT_FILENAME, "OFBackup-auth.json");
 });
 
+test("validates local receiver URL and code", () => {
+  assert.equal(normalizeReceiverUrl("http://192.168.1.35:8765/"), "http://192.168.1.35:8765");
+  assert.equal(validateReceiverCode("123456"), "123456");
+  assert.throws(() => normalizeReceiverUrl("https://192.168.1.35:8765"), /http/);
+  assert.throws(() => validateReceiverCode("12345"), /6/);
+});
+
 test("Firefox manifest stays limited to OnlyFans", async () => {
   const manifest = JSON.parse(await readFile(new URL("../manifest.json", import.meta.url), "utf8"));
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, "1.0.4");
+  assert.equal(manifest.version, "1.0.5");
   assert.equal(
     manifest.browser_specific_settings.gecko.id,
     "of-downloader-exporter-listed@tacosandtypescript-debug.github.io"
   );
   assert.deepEqual(manifest.permissions, ["activeTab", "cookies", "downloads"]);
   assert.deepEqual(manifest.host_permissions, [
+    "http://*/*",
     "https://onlyfans.com/*",
     "https://*.onlyfans.com/*"
   ]);

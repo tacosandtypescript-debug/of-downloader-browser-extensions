@@ -4,10 +4,15 @@ import {
   EXPORT_FILENAME,
   buildExport,
   cookieValue,
-  isOnlyFansUrl
+  isOnlyFansUrl,
+  normalizeReceiverUrl,
+  validateReceiverCode
 } from "../lib/export-data.js";
 
 const button = document.querySelector("#export");
+const sendLocalButton = document.querySelector("#send-local");
+const receiverUrlInput = document.querySelector("#receiver-url");
+const receiverCodeInput = document.querySelector("#receiver-code");
 const status = document.querySelector("#status");
 
 function showStatus(message, kind = "") {
@@ -79,6 +84,31 @@ async function downloadExport(auth) {
   }
 }
 
+async function sendLocalExport(auth) {
+  const receiverUrl = normalizeReceiverUrl(receiverUrlInput.value);
+  const code = validateReceiverCode(receiverCodeInput.value);
+  const response = await fetch(`${receiverUrl}/upload`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      code,
+      auth: buildExport(auth)
+    })
+  });
+  let payload = {};
+  try {
+    payload = await response.json();
+  } catch (_error) {
+    payload = {};
+  }
+  if (!response.ok || !payload.ok) {
+    throw new Error(payload.error || "OF Downloader rechazo el envio local.");
+  }
+  return payload;
+}
+
 button.addEventListener("click", async () => {
   button.disabled = true;
   showStatus("Leyendo la sesión local…");
@@ -90,5 +120,21 @@ button.addEventListener("click", async () => {
     showStatus(`✗ ${error.message || "No se pudo exportar."}`, "error");
   } finally {
     button.disabled = false;
+  }
+});
+
+sendLocalButton.addEventListener("click", async () => {
+  button.disabled = true;
+  sendLocalButton.disabled = true;
+  showStatus("Leyendo sesion y enviando a OF Downloader...");
+  try {
+    const auth = await collectAuth();
+    await sendLocalExport(auth);
+    showStatus("✓ Enviado y guardado en OF Downloader. Ahora ejecuta of probar.", "success");
+  } catch (error) {
+    showStatus(`✗ ${error.message || "No se pudo enviar."}`, "error");
+  } finally {
+    button.disabled = false;
+    sendLocalButton.disabled = false;
   }
 });

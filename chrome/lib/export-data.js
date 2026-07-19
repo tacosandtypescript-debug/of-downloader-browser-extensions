@@ -33,3 +33,26 @@ export function buildExport(auth, createdAt = new Date().toISOString()) {
     }
   };
 }
+
+export function normalizeReceiverUrl(value) {
+  const trimmed = String(value || "").trim().replace(/\/+$/, "");
+  if (!trimmed) {
+    throw new Error("Falta la URL local que muestra OF Downloader.");
+  }
+  const url = new URL(trimmed);
+  if (url.protocol !== "http:") {
+    throw new Error("La URL debe empezar con http://");
+  }
+  if (!url.hostname || url.username || url.password || url.search || url.hash) {
+    throw new Error("La URL local no tiene un formato valido.");
+  }
+  return url.origin;
+}
+
+export function validateReceiverCode(value) {
+  const code = String(value || "").trim();
+  if (!/^\d{6}$/.test(code)) {
+    throw new Error("El codigo debe tener 6 numeros.");
+  }
+  return code;
+}
