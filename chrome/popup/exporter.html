@@ -25,7 +25,11 @@
       <button id="export" type="button">Exportar para OF Downloader</button>
       <section class="local-send" aria-label="Enviar a OF Downloader">
         <h2>Enviar directo por Wi-Fi</h2>
-        <p>Primero ejecuta <code>of recibir-cookie</code> en Termux, Linux o Windows.</p>
+        <p>En OF Downloader abre <strong>Recibir cookie desde extension</strong>. Pega aqui el enlace rapido o usa URL + codigo.</p>
+        <label>
+          Enlace rapido recomendado
+          <input id="receiver-link" type="url" inputmode="url" placeholder="http://192.168.1.35:8765/?code=123456">
+        </label>
         <label>
           URL local
           <input id="receiver-url" type="url" inputmode="url" placeholder="http://192.168.1.35:8765">

@@ -6,11 +6,13 @@ import {
   cookieValue,
   isOnlyFansUrl,
   normalizeReceiverUrl,
+  parseReceiverLink,
   validateReceiverCode
 } from "../lib/export-data.js";
 
 const button = document.querySelector("#export");
 const sendLocalButton = document.querySelector("#send-local");
+const receiverLinkInput = document.querySelector("#receiver-link");
 const receiverUrlInput = document.querySelector("#receiver-url");
 const receiverCodeInput = document.querySelector("#receiver-code");
 const status = document.querySelector("#status");
@@ -85,15 +87,20 @@ async function downloadExport(auth) {
 }
 
 async function sendLocalExport(auth) {
-  const receiverUrl = normalizeReceiverUrl(receiverUrlInput.value);
-  const code = validateReceiverCode(receiverCodeInput.value);
-  const response = await fetch(`${receiverUrl}/upload`, {
+  const quickLink = receiverLinkInput.value.trim();
+  const receiver = quickLink
+    ? parseReceiverLink(quickLink)
+    : {
+        receiverUrl: normalizeReceiverUrl(receiverUrlInput.value),
+        code: validateReceiverCode(receiverCodeInput.value)
+      };
+  const response = await fetch(`${receiver.receiverUrl}/upload`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      code,
+      code: receiver.code,
       auth: buildExport(auth)
     })
   });
@@ -108,6 +115,20 @@ async function sendLocalExport(auth) {
   }
   return payload;
 }
+
+receiverLinkInput.addEventListener("input", () => {
+  const quickLink = receiverLinkInput.value.trim();
+  if (!quickLink) {
+    return;
+  }
+  try {
+    const receiver = parseReceiverLink(quickLink);
+    receiverUrlInput.value = receiver.receiverUrl;
+    receiverCodeInput.value = receiver.code;
+  } catch (_error) {
+    return;
+  }
+});
 
 button.addEventListener("click", async () => {
   button.disabled = true;

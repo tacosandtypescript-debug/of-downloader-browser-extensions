@@ -56,3 +56,16 @@ export function validateReceiverCode(value) {
   }
   return code;
 }
+
+export function parseReceiverLink(value) {
+  const raw = String(value || "").trim();
+  if (!raw) {
+    throw new Error("Falta el enlace rapido que muestra OF Downloader.");
+  }
+  const url = new URL(raw);
+  const code = validateReceiverCode(url.searchParams.get("code") || "");
+  return {
+    receiverUrl: normalizeReceiverUrl(url.origin),
+    code
+  };
+}

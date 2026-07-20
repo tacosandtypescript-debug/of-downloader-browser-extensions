@@ -16,25 +16,26 @@ Tambien pueden enviar el acceso directo a OF Downloader en la misma red local:
 
 ```bash
 of recibir-cookie
+of recibir-cookie --qr
 ```
 
-La app muestra una URL local y un codigo temporal. En la extension usa
-**Enviar a OF Downloader**, escribe esos dos datos y se guarda sin mover archivos.
+La app muestra enlace rapido, URL local, codigo temporal y, con `--qr`, un QR
+seguro. En la extension usa **Enviar a OF Downloader** y pega el enlace rapido.
 
 ## Descargas
 
-- Firefox: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/releases/latest/download/of_downloader_exporter-firefox-1.0.5.zip
-- Chrome: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/releases/latest/download/of_downloader_exporter-chrome-1.0.4.zip
+- Firefox: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/releases/latest/download/of_downloader_exporter-firefox-1.0.6.zip
+- Chrome: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/releases/latest/download/of_downloader_exporter-chrome-1.0.5.zip
 
 ## Envio local seguro
 
 1. En Termux, Linux o Windows ejecuta:
 
 ```bash
-of recibir-cookie
+of recibir-cookie --qr
 ```
 
-2. Copia la URL local y el codigo de 6 numeros.
+2. Copia el enlace rapido o usa el QR seguro. Si no puedes, copia URL local y codigo.
 3. En OnlyFans abre la extension.
 4. Pulsa **Enviar a OF Downloader**.
 
@@ -43,6 +44,7 @@ Reglas de seguridad:
 - Solo funciona si ambos equipos estan en la misma Wi-Fi o hotspot.
 - El codigo dura 5 minutos.
 - Es de un solo uso.
+- El QR no contiene la cookie, solo enlace local y codigo temporal.
 - La extension no guarda la cookie.
 - OF Downloader no imprime secretos; solo guarda los 4 campos necesarios.
 
