@@ -11,11 +11,13 @@ import {
 } from "../lib/export-data.js";
 
 const button = document.querySelector("#export");
+const findReceiverButton = document.querySelector("#find-receiver");
 const sendLocalButton = document.querySelector("#send-local");
 const receiverLinkInput = document.querySelector("#receiver-link");
 const receiverUrlInput = document.querySelector("#receiver-url");
 const receiverCodeInput = document.querySelector("#receiver-code");
 const status = document.querySelector("#status");
+let pairedToken = "";
 
 function showStatus(message, kind = "") {
   status.textContent = message;
@@ -92,7 +94,7 @@ async function sendLocalExport(auth) {
     ? parseReceiverLink(quickLink)
     : {
         receiverUrl: normalizeReceiverUrl(receiverUrlInput.value),
-        code: validateReceiverCode(receiverCodeInput.value)
+        code: pairedToken ? "" : validateReceiverCode(receiverCodeInput.value)
       };
   const response = await fetch(`${receiver.receiverUrl}/upload`, {
     method: "POST",
@@ -101,6 +103,7 @@ async function sendLocalExport(auth) {
     },
     body: JSON.stringify({
       code: receiver.code,
+      token: pairedToken,
       auth: buildExport(auth)
     })
   });
@@ -116,6 +119,77 @@ async function sendLocalExport(auth) {
   return payload;
 }
 
+function candidateReceiverUrls() {
+  const urls = new Set([
+    "http://127.0.0.1:8765",
+    "http://localhost:8765",
+    "http://192.168.43.1:8765",
+    "http://172.20.10.1:8765",
+    "http://10.0.0.1:8765"
+  ]);
+  for (const prefix of ["192.168.1", "192.168.0", "192.168.43", "10.0.0"]) {
+    for (let host = 1; host <= 254; host += 1) {
+      urls.add(`http://${prefix}.${host}:8765`);
+    }
+  }
+  return [...urls];
+}
+
+async function fetchWithTimeout(url, options = {}, timeoutMs = 450) {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+async function pairReceiver(baseUrl) {
+  const response = await fetchWithTimeout(`${baseUrl}/pair`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ client: "OF Downloader Exporter" })
+  }, 1200);
+  const payload = await response.json();
+  if (!response.ok || !payload.ok || !payload.token) {
+    throw new Error("No se pudo emparejar con OF Downloader.");
+  }
+  pairedToken = payload.token;
+  receiverUrlInput.value = baseUrl;
+  receiverCodeInput.value = "";
+  receiverLinkInput.value = "";
+  return baseUrl;
+}
+
+async function findReceiver() {
+  const candidates = candidateReceiverUrls();
+  let index = 0;
+  const workers = Array.from({ length: 32 }, async () => {
+    while (index < candidates.length) {
+      const baseUrl = candidates[index];
+      index += 1;
+      try {
+        const response = await fetchWithTimeout(`${baseUrl}/discover`);
+        const payload = await response.json();
+        if (response.ok && payload.ok && payload.app === "OF Downloader") {
+          return await pairReceiver(baseUrl);
+        }
+      } catch (_error) {
+        continue;
+      }
+    }
+    return "";
+  });
+  for (const worker of workers) {
+    const found = await worker;
+    if (found) {
+      return found;
+    }
+  }
+  throw new Error("No encontre OF Downloader. Usa el enlace rapido manual.");
+}
+
 receiverLinkInput.addEventListener("input", () => {
   const quickLink = receiverLinkInput.value.trim();
   if (!quickLink) {
@@ -127,6 +201,21 @@ receiverLinkInput.addEventListener("input", () => {
     receiverCodeInput.value = receiver.code;
   } catch (_error) {
     return;
+  }
+});
+
+findReceiverButton.addEventListener("click", async () => {
+  findReceiverButton.disabled = true;
+  sendLocalButton.disabled = true;
+  showStatus("Buscando OF Downloader en la red local...");
+  try {
+    const found = await findReceiver();
+    showStatus(`✓ Receptor encontrado: ${found}. Ya puedes enviar.`, "success");
+  } catch (error) {
+    showStatus(`✗ ${error.message || "No se encontro OF Downloader."}`, "error");
+  } finally {
+    findReceiverButton.disabled = false;
+    sendLocalButton.disabled = false;
   }
 });
 

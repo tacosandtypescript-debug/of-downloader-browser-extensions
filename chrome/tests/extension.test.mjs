@@ -68,7 +68,7 @@ test("validates local receiver URL and code", () => {
 test("Chrome manifest stays private and limited to OnlyFans", async () => {
   const manifest = JSON.parse(await readFile(new URL("../manifest.json", import.meta.url), "utf8"));
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, "1.0.5");
+  assert.equal(manifest.version, "1.0.6");
   assert.equal("minimum_chrome_version" in manifest, false);
   assert.equal("browser_specific_settings" in manifest, false);
   assert.deepEqual(manifest.permissions, ["activeTab", "cookies", "downloads"]);

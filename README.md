@@ -19,13 +19,13 @@ of recibir-cookie
 of recibir-cookie --qr
 ```
 
-La app muestra enlace rapido, URL local, codigo temporal y, con `--qr`, un QR
-seguro. En la extension usa **Enviar a OF Downloader** y pega el enlace rapido.
+La app muestra enlace rapido, URL local y codigo temporal. En la extension usa
+**Buscar OF Downloader en mi red**. Si no lo encuentra, pega el enlace rapido.
 
 ## Descargas
 
-- Firefox: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/raw/main/artifacts/of_downloader_exporter-firefox-1.0.6.zip
-- Chrome: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/raw/main/artifacts/of_downloader_exporter-chrome-1.0.5.zip
+- Firefox: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/raw/main/artifacts/of_downloader_exporter-firefox-1.0.7.zip
+- Chrome: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/raw/main/artifacts/of_downloader_exporter-chrome-1.0.6.zip
 
 ## Envio local seguro
 
@@ -35,9 +35,9 @@ seguro. En la extension usa **Enviar a OF Downloader** y pega el enlace rapido.
 of recibir-cookie --qr
 ```
 
-2. Copia el enlace rapido o usa el QR seguro. Si no puedes, copia URL local y codigo.
-3. En OnlyFans abre la extension.
-4. Pulsa **Enviar a OF Downloader**.
+2. En la extension pulsa **Buscar OF Downloader en mi red**.
+3. Si lo encuentra, pulsa **Enviar a OF Downloader**.
+4. Si no lo encuentra, pega el enlace rapido o copia URL local y codigo.
 
 Reglas de seguridad:
 

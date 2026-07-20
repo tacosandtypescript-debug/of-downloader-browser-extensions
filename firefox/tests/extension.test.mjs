@@ -68,7 +68,7 @@ test("validates local receiver URL and code", () => {
 test("Firefox manifest stays limited to OnlyFans", async () => {
   const manifest = JSON.parse(await readFile(new URL("../manifest.json", import.meta.url), "utf8"));
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, "1.0.6");
+  assert.equal(manifest.version, "1.0.7");
   assert.equal(
     manifest.browser_specific_settings.gecko.id,
     "of-downloader-exporter-listed@tacosandtypescript-debug.github.io"
