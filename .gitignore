@@ -1,4 +1,6 @@
-artifacts/
+artifacts/*
+!artifacts/of_downloader_exporter-chrome-1.0.5.zip
+!artifacts/of_downloader_exporter-firefox-1.0.6.zip
 web-ext-artifacts/
 node_modules/
 firefox/artifacts/
