@@ -1,62 +1,108 @@
 # OF Downloader Browser Extensions
 
-Repositorio privado con las extensiones de OF Downloader Exporter:
+Extensiones para conectar OF Downloader desde Chrome/Chromium o Firefox.
 
-- `firefox/`: Firefox de escritorio y Firefox Android.
-- `chrome/`: Chrome o Chromium en PC.
+La extensión puede:
 
-Ambas generan `OFBackup-auth.json`, compatible con:
+- exportar `OFBackup-auth.json`;
+- encontrar OF Downloader en la red local;
+- enviar los datos de acceso a OF Downloader sin copiar cookies manualmente.
+
+Repo principal de la app:
+
+```text
+https://github.com/tacosandtypescript-debug/of-downloader
+```
+
+## Descargas
+
+Chrome / Chromium:
+
+```text
+https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/raw/main/artifacts/of_downloader_exporter-chrome-1.0.6.zip
+```
+
+Firefox:
+
+```text
+https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/raw/main/artifacts/of_downloader_exporter-firefox-1.0.7.zip
+```
+
+## Instalar en Chrome / Chromium
+
+1. Descarga el ZIP de Chrome.
+2. Descomprime el ZIP.
+3. Abre `chrome://extensions`.
+4. Activa **Modo de desarrollador**.
+5. Pulsa **Cargar descomprimida**.
+6. Selecciona la carpeta que contiene `manifest.json`.
+
+Si aparece “Falta el archivo de manifiesto”, seleccionaste la carpeta incorrecta.
+Entra una carpeta más adentro hasta ver `manifest.json`.
+
+## Instalar en Firefox
+
+Usa el ZIP de Firefox o el complemento firmado desde Mozilla Add-ons si ya está
+aprobado en tu cuenta.
+
+## Uso recomendado
+
+1. En Termux, Linux o Windows abre OF Downloader:
 
 ```bash
-of importar
+of
+```
+
+2. Elige:
+
+```text
+[11] Recibir cookie desde extension
+```
+
+3. Abre OnlyFans en el navegador.
+4. Abre la extensión.
+5. Pulsa **Buscar OF Downloader en mi red**.
+6. Si encuentra el receptor, pulsa **Enviar a OF Downloader**.
+7. En OF Downloader ejecuta:
+
+```bash
 of probar
 ```
 
-Tambien pueden enviar el acceso directo a OF Downloader en la misma red local:
+## Respaldo manual
+
+Si la búsqueda automática no encuentra el receptor:
 
 ```bash
 of recibir-cookie
 of recibir-cookie --qr
 ```
 
-La app muestra enlace rapido, URL local y codigo temporal. En la extension usa
-**Buscar OF Downloader en mi red**. Si no lo encuentra, pega el enlace rapido.
+OF Downloader mostrará:
 
-## Descargas
+- enlace rápido;
+- URL local;
+- código temporal;
+- QR seguro, si `qrencode` está instalado.
 
-- Firefox: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/raw/main/artifacts/of_downloader_exporter-firefox-1.0.7.zip
-- Chrome: https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/raw/main/artifacts/of_downloader_exporter-chrome-1.0.6.zip
+Pega el enlace rápido en la extensión y pulsa **Enviar a OF Downloader**.
 
-## Envio local seguro
+## Seguridad
 
-1. En Termux, Linux o Windows ejecuta:
+- El QR/enlace no contiene la cookie.
+- La cookie se envía aparte por red local.
+- El receptor dura pocos minutos.
+- El receptor es de un solo uso.
+- OF Downloader guarda solo `sess`, `auth_id`, `x-bc` y `User-Agent`.
+- La extensión no guarda la cookie.
+- No hay telemetría, publicidad ni analítica.
 
-```bash
-of recibir-cookie --qr
-```
-
-2. En la extension pulsa **Buscar OF Downloader en mi red**.
-3. Si lo encuentra, pulsa **Enviar a OF Downloader**.
-4. Si no lo encuentra, pega el enlace rapido o copia URL local y codigo.
-
-Reglas de seguridad:
-
-- Solo funciona si ambos equipos estan en la misma Wi-Fi o hotspot.
-- El codigo dura 5 minutos.
-- Es de un solo uso.
-- El QR no contiene la cookie, solo enlace local y codigo temporal.
-- La extension no guarda la cookie.
-- OF Downloader no imprime secretos; solo guarda los 4 campos necesarios.
-
-## Publicación en Firefox Add-ons
-
-Para que aparezca en la tienda pública de Firefox, súbela como **listed** en AMO.
-No uses **unlisted** si quieres que salga en búsqueda.
-
-Los textos preparados para la ficha pública están en:
+## Estructura
 
 ```text
-AMO_LISTING.md
+chrome/      Extensión Chrome/Chromium
+firefox/     Extensión Firefox
+artifacts/   ZIPs listos para descargar
 ```
 
 ## Desarrollo
@@ -66,7 +112,7 @@ npm test
 npm run build
 ```
 
-Para validar una extensión concreta:
+Validar por navegador:
 
 ```bash
 npm run test:firefox
@@ -74,6 +120,3 @@ npm run test:chrome
 npm run lint:firefox
 npm run lint:chrome
 ```
-
-`lint:firefox` usa el validador de Mozilla. `lint:chrome` valida sintaxis local
-porque Chrome se instala como extensión descomprimida.
