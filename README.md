@@ -10,7 +10,7 @@ Extensiones de navegador para conectar OF Downloader con tu sesión de OnlyFans.
 La extensión de **Chrome 1.2.0 ya no tiene envío por Wi-Fi**: no busca IPs, no usa puertos, no hace
 peticiones de red y ya no pide el permiso `http://*/*`. La de Firefox todavía conserva el sistema antiguo.
 
-App Android (repositorio privado del proyecto): `tacosandtypescript-debug/of-downloader-android`.
+App Android: [`tacosandtypescript-debug/of-downloader-android`](https://github.com/tacosandtypescript-debug/of-downloader-android) · [APK 0.4.0](https://github.com/tacosandtypescript-debug/of-downloader-android/releases/download/v0.4.0/of-downloader-android-v0.4.0.apk).
 
 ## Descarga (Chrome 1.2.0)
 
