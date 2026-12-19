@@ -1,28 +1,24 @@
 # OF Downloader Browser Extensions
 
-Extensiones para conectar OF Downloader desde Chrome/Chromium o Firefox.
+Extensiones de navegador para conectar OF Downloader con tu sesión de OnlyFans.
 
-La extensión puede:
+| Navegador | Versión | Cómo conecta |
+|---|---|---|
+| **Chrome / Chromium / Edge** | **1.2.0** | **Código QR cifrado y sin red** (app Android) o archivo `OFBackup-auth.json` |
+| Firefox | 1.0.7 | Sin cambios: archivo `OFBackup-auth.json` o envío por red local (sistema antiguo) |
 
-- exportar `OFBackup-auth.json`;
-- encontrar OF Downloader en la red local;
-- enviar los datos de acceso a OF Downloader sin copiar cookies manualmente.
+La extensión de **Chrome 1.2.0 ya no tiene envío por Wi-Fi**: no busca IPs, no usa puertos, no hace
+peticiones de red y ya no pide el permiso `http://*/*`. La de Firefox todavía conserva el sistema antiguo.
 
-Repo principal de la app:
+App Android (repositorio privado del proyecto): `tacosandtypescript-debug/of-downloader-android`.
 
-```text
-https://github.com/tacosandtypescript-debug/of-downloader
-```
-
-## Descargas
-
-Chrome / Chromium:
+## Descarga (Chrome 1.2.0)
 
 ```text
-https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/raw/main/artifacts/of_downloader_exporter-chrome-1.0.6.zip
+https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/raw/main/artifacts/of_downloader_exporter-chrome-1.2.0.zip
 ```
 
-Firefox:
+Firefox 1.0.7:
 
 ```text
 https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/raw/main/artifacts/of_downloader_exporter-firefox-1.0.7.zip
@@ -30,93 +26,35 @@ https://github.com/tacosandtypescript-debug/of-downloader-browser-extensions/raw
 
 ## Instalar en Chrome / Chromium
 
-1. Descarga el ZIP de Chrome.
-2. Descomprime el ZIP.
-3. Abre `chrome://extensions`.
-4. Activa **Modo de desarrollador**.
-5. Pulsa **Cargar descomprimida**.
-6. Selecciona la carpeta que contiene `manifest.json`.
+1. Descarga el ZIP de Chrome y descomprímelo.
+2. Abre `chrome://extensions`.
+3. Activa **Modo de desarrollador**.
+4. Pulsa **Cargar descomprimida** y elige la carpeta que contiene `manifest.json`.
+5. Comprueba que aparezca **OF Downloader Exporter 1.2.0**.
 
-Si aparece “Falta el archivo de manifiesto”, seleccionaste la carpeta incorrecta.
-Entra una carpeta más adentro hasta ver `manifest.json`.
+Si aparece «Falta el archivo de manifiesto», elegiste la carpeta equivocada: entra una más adentro hasta ver `manifest.json`.
+Si tenías instalada una versión anterior (1.0.x), desactívala o quítala antes.
 
-## Instalar en Firefox
+## Vincular la app Android con el QR (sin red)
 
-Usa el ZIP de Firefox o el complemento firmado desde Mozilla Add-ons si ya está
-aprobado en tu cuenta.
+1. Abre `onlyfans.com` con tu sesión iniciada y recarga la página.
+2. Pulsa la extensión y luego **Generar QR para vincular OF Downloader**. Aparecen el QR y, aparte, un código de 12 caracteres.
+3. En el teléfono: OF Downloader → Ajustes → Gestionar sesión → **Importar sesión mediante QR**. Escanea el QR (si son varios, déjalos pasar todos) y escribe el código.
+4. La app descifra, valida y te pide confirmar antes de guardar la sesión cifrada.
 
-## Uso recomendado
+Seguridad: AES-256-GCM, clave derivada del código con PBKDF2-HMAC-SHA256 (600 000 iteraciones); el código **nunca** va dentro del QR; el QR caduca a los 3 minutos, la app admite 5 intentos y cada QR se importa una sola vez.
+No uses Wi-Fi, Bluetooth ni Internet: solo la cámara. No compartas capturas del QR junto con el código.
 
-1. En Termux, Linux o Windows abre OF Downloader:
+## Alternativa manual
 
-```bash
-of
-```
-
-2. Elige:
-
-```text
-[11] Recibir cookie desde extension
-```
-
-3. Abre OnlyFans en el navegador.
-4. Abre la extensión.
-5. Pulsa **Buscar OF Downloader en mi red**.
-6. Si encuentra el receptor, pulsa **Enviar a OF Downloader**.
-7. En OF Downloader ejecuta:
-
-```bash
-of probar
-```
-
-## Respaldo manual
-
-Si la búsqueda automática no encuentra el receptor:
-
-```bash
-of recibir-cookie
-of recibir-cookie --qr
-```
-
-OF Downloader mostrará:
-
-- enlace rápido;
-- URL local;
-- código temporal;
-- QR seguro, si `qrencode` está instalado.
-
-Pega el enlace rápido en la extensión y pulsa **Enviar a OF Downloader**.
-
-## Seguridad
-
-- El QR/enlace no contiene la cookie.
-- La cookie se envía aparte por red local.
-- El receptor dura pocos minutos.
-- El receptor es de un solo uso.
-- OF Downloader guarda solo `sess`, `auth_id`, `x-bc` y `User-Agent`.
-- La extensión no guarda la cookie.
-- No hay telemetría, publicidad ni analítica.
-
-## Estructura
-
-```text
-chrome/      Extensión Chrome/Chromium
-firefox/     Extensión Firefox
-artifacts/   ZIPs listos para descargar
-```
+**Guardar archivo (importación manual)** crea `OFBackup-auth.json` en Descargas, para importarlo en la app o con `of importar`. Bórralo después.
 
 ## Desarrollo
 
 ```bash
 npm test
-npm run build
-```
-
-Validar por navegador:
-
-```bash
-npm run test:firefox
-npm run test:chrome
-npm run lint:firefox
 npm run lint:chrome
+npm run build:chrome
 ```
+
+También hay pruebas en navegador sin Node: sirve `chrome/` con `python3 -m http.server` y abre `chrome/tests/browser-tests.html` (16 pruebas de cifrado y QR).
